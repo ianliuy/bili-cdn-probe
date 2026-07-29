@@ -105,8 +105,6 @@ Get-ChildItem *.js | ForEach-Object { node --check $_.FullName }
 node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
 ```
 
-The same syntax and manifest checks run in GitHub Actions.
-
 ## 中文简介
 
 Bili CDN Probe 是一个 Chrome Manifest V3 实验性扩展。它会对 B 站视频 CDN 节点进行分段测速，并只从标记为安全的 `*.bilivideo.com` 节点中自动选择稳定速度最快的目标。测速结果和设置保存在浏览器本地，不会上传到开发者服务器。
