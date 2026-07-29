@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Bili CDN Probe",
+  "version": "0.1.0",
+  "description": "Probe Bilibili media CDN mirrors on the current video and redirect to the fastest safe host.",
+  "permissions": [
+    "alarms",
+    "declarativeNetRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.bilibili.com/*",
+    "https://*.bilivideo.com/*",
+    "https://*.bilivideo.cn/*",
+    "https://*.bilivideo.net/*",
+    "https://*.akamaized.net/*"
+  ],
+  "action": {
+    "default_title": "Bili CDN Probe",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.bilibili.com/*"
+      ],
+      "js": [
+        "nodes.js",
+        "page-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://*.bilibili.com/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

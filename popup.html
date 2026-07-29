@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bili CDN Probe</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Bili CDN Probe</h1>
+      <label class="switch">
+        <input id="enabled" type="checkbox">
+        <span>Enabled</span>
+      </label>
+    </header>
+
+    <section class="status">
+      <div>
+        <span class="label">Current</span>
+        <strong id="current">-</strong>
+      </div>
+      <select id="mode">
+        <option value="auto">Auto fastest</option>
+        <option value="manual">Manual host</option>
+      </select>
+    </section>
+
+    <label class="field">
+      <span>Manual host</span>
+      <select id="host"></select>
+    </label>
+
+    <section class="panel">
+      <h2>Probe Settings</h2>
+      <div class="setting-grid">
+        <label class="field">
+          <span>Pool</span>
+          <select id="probeLevel">
+            <option value="quick">Quick</option>
+            <option value="safe">Safe</option>
+            <option value="full">Full</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Sample</span>
+          <div class="inline-field">
+            <input id="sampleMb" type="number" min="1" max="16" step="1">
+            <span>MB</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Sleep</span>
+          <div class="inline-field">
+            <input id="gapMs" type="number" min="0" max="10000" step="100">
+            <span>ms</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Retry after</span>
+          <div class="inline-field">
+            <input id="retryDelaySec" type="number" min="0" max="30" step="0.5">
+            <span>s</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Confirm top</span>
+          <div class="inline-field">
+            <input id="confirmTop" type="number" min="0" max="10" step="1">
+            <span>hosts</span>
+          </div>
+        </label>
+      </div>
+      <label class="switch inline-switch">
+        <input id="retryEnabled" type="checkbox">
+        <span>Retry failed hosts</span>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Auto Reselect</h2>
+      <label class="switch wide">
+        <input id="autoProbeEnabled" type="checkbox">
+        <span>Automatically probe and select fastest CDN</span>
+      </label>
+      <div class="setting-grid">
+        <label class="field">
+          <span>Every</span>
+          <div class="inline-field">
+            <input id="autoIntervalMin" type="number" min="15" max="720" step="5">
+            <span>min</span>
+          </div>
+        </label>
+        <label class="field">
+          <span>Auto pool</span>
+          <select id="autoLevel">
+            <option value="quick">Quick</option>
+            <option value="safe">Safe</option>
+            <option value="full">Full</option>
+          </select>
+        </label>
+      </div>
+      <div id="autoStatus" class="auto-status"></div>
+    </section>
+
+    <div class="actions">
+      <button id="runProbe">Run probe</button>
+    </div>
+
+    <section class="results">
+      <div id="probeState" class="probe-state">No probe yet.</div>
+      <div id="results"></div>
+    </section>
+  </main>
+  <script src="nodes.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

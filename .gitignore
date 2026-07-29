@@ -1,0 +1,10 @@
+# Generated packages
+dist/
+*.zip
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
